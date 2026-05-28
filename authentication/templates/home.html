@@ -1,17 +1,107 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Home</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    text-align:center;
+    background:rgba(255,255,255,0.08);
+    padding:50px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 30px rgba(0,0,0,0.4);
+    width:90%;
+    max-width:500px;
+}
+
+.container h1{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.container p{
+    font-size:18px;
+    color:#cbd5e1;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 30px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+@media(max-width:500px){
+
+    .container h1{
+        font-size:30px;
+    }
+
+}
+
+</style>
+
 </head>
 <body>
 
-<h1>Welcome {{ request.user.username }}</h1>
+<div class="container">
 
-{% if request.user.is_authenticated %}
-    <a href="{% url 'logout' %}">Logout</a>
-{% else %}
-    <a href="{% url 'login' %}">Login</a>
-{% endif %}
+    {% if request.user.is_authenticated %}
+
+        <h1>Welcome {{ request.user.username }}</h1>
+
+        <p>
+            You are successfully logged into your Django authentication system.
+        </p>
+
+        <a href="{% url 'logout' %}" class="btn">
+            Logout
+        </a>
+
+    {% else %}
+
+        <h1>Authentication System</h1>
+
+        <p>
+            Login or create an account to continue.
+        </p>
+
+        <a href="{% url 'login' %}" class="btn">
+            Login
+        </a>
+
+    {% endif %}
+
+</div>
 
 </body>
 </html>
